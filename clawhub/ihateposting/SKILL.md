@@ -1,12 +1,10 @@
 ---
 name: ihateposting
-description: Draft, check, schedule and publish social posts through the iHatePosting MCP server, drafts by default, to 14 networks (Bluesky, X, LinkedIn, Facebook, Instagram, Threads, Pinterest, TikTok, YouTube, Mastodon, Telegram, Discord, Tumblr, Slack). Use when the user asks to post, schedule, draft, reschedule or retry a post, or asks how posts did.
-compatibility: Needs an iHatePosting account, network access to ihateposting.com, and the iHatePosting MCP server already added to the agent (OpenClaw, Hermes Agent or any other MCP client). This skill does not add the server.
+description: "Draft, check, schedule and publish social posts through the iHatePosting MCP server, drafts by default, to 14 networks (Bluesky, X, LinkedIn, Facebook, Instagram, Threads, Pinterest, TikTok, YouTube, Mastodon, Telegram, Discord, Tumblr, Slack). Use when the user asks to post, schedule, draft, reschedule or retry a post, or asks how posts did."
+compatibility: "Needs an iHatePosting account, network access to ihateposting.com, and the iHatePosting MCP server already added to the agent (OpenClaw, Hermes Agent or any other MCP client). This skill does not add the server."
 metadata:
   last-updated: "2026-10-03"
   homepage: "https://ihateposting.com/guides/post-to-social-media-from-an-ai-agent"
-  openclaw: {"emoji": "💔", "homepage": "https://ihateposting.com/ai-agents/openclaw"}
-  hermes: {"tags": ["social-media", "scheduling", "mcp"]}
 ---
 
 # Posting with iHatePosting

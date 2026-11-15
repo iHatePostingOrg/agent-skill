@@ -15,23 +15,28 @@ a rename:
 | --- | --- |
 | `.codex-plugin/plugin.json` | `plugin.json` |
 | `.codex-plugin/.mcp.json` | `.mcp.json` |
-| `.codex-plugin/assets/logo.png` | `assets/logo.png` |
-| `.codex-plugin/assets/composer-icon.png` | `assets/composer-icon.png` |
+| the two PNG files, the logo and the composer icon, in this directory's assets folder | the same two files in the archive's assets folder |
 | `.codex-plugin/SKILL.md` | `skills/ihateposting/SKILL.md` |
 
 Everything the manifest names is written `./…` and is **relative to the
 archive root**, which is why those files sit here and not at the repository
-root: `"./assets/logo.png"` resolves inside this directory and nowhere else.
+root: a manifest path that begins with ./assets/ resolves inside this
+directory and nowhere else.
 
 They also cannot live at the root. The release check (kept outside this repository) refuses a root
 `.mcp.json` — a directory's installer picks one up and adds a server this
-package never declared — and refuses binaries anywhere outside the two image
-paths in the table, which are named there one by one. Moving any of these back
+package never declared — and refuses binaries anywhere outside the two PNG
+files in the assets folder, which it names one by one. Moving any of these back
 up breaks the check, and moving them anywhere else breaks the manifest.
+
+**Never write the two image files' paths in backticks or a code block, in this
+README or anywhere else in this repository.** Claude's plugin directory reads a
+path written that way as something that could run the file, and holds the
+plugin for review. Name them in words, as the table above does.
 
 `SKILL.md` here is deliberately a **stripped** copy: the shared
 `skills/ihateposting/SKILL.md` carries frontmatter for the other five vendors
-(`license`, `compatibility`, `metadata`, `allowed-tools`) that the Codex
+(`license`, `compatibility` and `metadata`) that the Codex
 package does not ship. Copy this one into `skills/ihateposting/` when
 assembling, and do not overwrite the shared file with it.
 

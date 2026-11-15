@@ -7,6 +7,18 @@ on, each version tag gets a GitHub Release with the notes below.
 
 ## Unreleased
 
+- **Frontmatter that Claude's plugin directory can read.** The directory began
+  refusing a version whose skill frontmatter holds a `{ }` mapping on one
+  line, because Claude Code and the directory's check can read such a line
+  differently; it refused the version that added the storage-request advice
+  below for that reason. The OpenClaw entry (an emoji and a link) is gone from
+  both `skills/ihateposting/SKILL.md` and `clawhub/ihateposting/SKILL.md`, and
+  the ClawHub copy's Hermes tag list is gone too: they were nested data, the
+  skills read the same without them, and `metadata` is now text to text, as
+  the Agent Skills specification has it. Descriptions and compatibility lines
+  that hold brackets are in double quotes. `.codex-plugin/README.md` no longer
+  writes the two image files' paths in backticks, which the directory read as
+  something that could run them.
 - **A full library can be topped up by asking for more.** The "Request more
   storage" button on the person's Media screen (and in New post's media
   picker) asks for a bigger library of 1, 2, 5 or 10 GB, and an admin approves

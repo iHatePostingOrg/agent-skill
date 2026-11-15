@@ -6,7 +6,6 @@ compatibility: Needs an iHatePosting account and network access to ihateposting.
 metadata:
   last-updated: "2026-10-03"
   homepage: "https://ihateposting.com/guides/post-to-social-media-from-an-ai-agent"
-  openclaw: {"emoji": "💔", "homepage": "https://ihateposting.com/ai-agents/openclaw", "requires": {"bins": [], "env": []}}
 ---
 
 # Posting with iHatePosting

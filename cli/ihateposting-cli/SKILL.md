@@ -1,8 +1,8 @@
 ---
 name: ihateposting-cli
-description: Draft, check, schedule and publish social posts across 14 platforms (Bluesky, X, LinkedIn, Facebook, Instagram, Threads, Pinterest, TikTok, YouTube, Mastodon, Telegram, Discord, Tumblr, Slack) using the iHatePosting CLI. Use when asked to post, schedule, draft, or review what is going out.
+description: "Draft, check, schedule and publish social posts across 14 platforms (Bluesky, X, LinkedIn, Facebook, Instagram, Threads, Pinterest, TikTok, YouTube, Mastodon, Telegram, Discord, Tumblr, Slack) using the iHatePosting CLI. Use when asked to post, schedule, draft, or review what is going out."
 license: MIT
-compatibility: Needs the iHatePosting CLI (npm install -g ihateposting), signed in with ihateposting login, and network access to ihateposting.com.
+compatibility: "Needs the iHatePosting CLI (npm install -g ihateposting), signed in with ihateposting login, and network access to ihateposting.com."
 metadata:
   last-updated: "2026-10-10"
   homepage: "https://ihateposting.com/settings#developers"
