@@ -97,6 +97,7 @@ Every route below takes `Authorization: Bearer pk_live_…`. The last column nam
 | POST | `/api/v1/posts/{id}/retry` | Sends failed sends again | `retry_post` |
 | GET | `/api/v1/pinterest/boards` | The boards a Pinterest account can pin to | `list_pinterest_boards` |
 | GET | `/api/v1/media` | Your media library and storage use | `list_media` |
+| DELETE | `/api/v1/media/{id}` | Permanently deletes one file from your library | `delete_media` |
 | POST | `/api/v1/media/presign` | Checks a file and returns a one-time upload URL | `upload_media` |
 | POST | `/api/v1/media/confirm` | Verifies an uploaded file and adds it to your library | `upload_media` |
 | POST | `/api/v1/media/from-url` | Fetches a file from a public link and adds it to your library | `upload_media` |
@@ -299,7 +300,7 @@ Pinterest needs `options.pinterest.boardId`, and a board id cannot be guessed. T
 
 These are iHatePosting's limits for storing a file. Each platform has its own limits too, which apply when a post is checked (see `video.maxSizeBytes` in `GET /api/v1/platforms`).
 
-**Storage quota.** Your whole library counts against a quota: 500 MB in total on the Free plan and on the 90-day free trial. `GET /api/v1/media` returns your `usage.usedBytes` and `usage.quotaBytes`, and `usage.request`: the person's latest request for more storage while it still matters (a pending one, or one decided in the last two weeks), else `null`. It has `status` (`pending`, `approved` or `declined`), `requestedMb`, `grantedMb`, `createdAt` and `decidedAt`. An upload that would go over is refused with `413`, and the sentence names the web address of the library screen where a file can be deleted, or more storage requested. Give the person that address — there is no delete for media on this API, so their opening that screen is the only way space is freed. The same screen has a "Request more storage" button: they ask for a bigger library (1, 2, 5 or 10 GB), an admin approves it, and `usage.quotaBytes` grows. There is no request endpoint on this API: offer the button, do not look for a call. A single file bigger than the whole quota is refused with `413` too, with a sentence of its own: deleting cannot make room for it, so use a smaller file, or have the person request a bigger library.
+**Storage quota.** Your whole library counts against a quota: 500 MB in total on the Free plan and on the 90-day free trial. `GET /api/v1/media` returns your `usage.usedBytes` and `usage.quotaBytes`, and `usage.request`: the person's latest request for more storage while it still matters (a pending one, or one decided in the last two weeks), else `null`. It has `status` (`pending`, `approved` or `declined`), `requestedMb`, `grantedMb`, `createdAt` and `decidedAt`. An upload that would go over is refused with `413`, and the sentence names the web address of the library screen where a file can be deleted, or more storage requested. To free space, `DELETE /api/v1/media/{id}` removes one file, but only a file the person has chosen: `GET /api/v1/media` carries each file's `sizeBytes`, so show them the few largest and ask which they want gone. They can also delete files on that screen, so give them the address too. The same screen has a "Request more storage" button: they ask for a bigger library (1, 2, 5 or 10 GB), an admin approves it, and `usage.quotaBytes` grows. There is no request endpoint on this API: offer the button, do not look for a call. A single file bigger than the whole quota is refused with `413` too, with a sentence of its own: deleting cannot make room for it, so use a smaller file, or have the person request a bigger library.
 
 ### Three ways to upload
 
@@ -315,6 +316,27 @@ These are iHatePosting's limits for storing a file. Each platform has its own li
 ### GET /api/v1/media
 
 Every file in your library, newest first, with `id`, `kind`, `mime`, `width`, `height`, `durationSec`, `sizeBytes`, `altText`, `storageKey`, `createdAt`, a `url` and a `thumbUrl`, plus a `usage` object for the whole library. The `url` is a public link to the stored file: treat it as shareable, and keep it out of logs you would not publish. There is no paging.
+
+### DELETE /api/v1/media/{id}
+
+Permanently deletes one file from your library, by its `id` from `GET /api/v1/media`. **It cannot be undone:** the library entry and its stored copy are removed, the storage is free again straight away, and the file has to be uploaded again to come back. One file per call, so ask the person first and name the file, and never delete files to tidy up or beyond what they named.
+
+The answer is `{ "ok": true }`.
+
+A file is refused with `409` while a draft, scheduled or publishing post attaches it, or uses it as its cover or YouTube thumbnail. Nothing is deleted, and the answer lists those posts, up to 20 of them:
+
+```json
+{
+  "error": "This file is attached to 1 upcoming post — remove it from that post first.",
+  "posts": [
+    { "id": "…", "text": "Launch day thread", "status": "scheduled", "scheduledAt": "2027-06-01T09:00:00.000Z", "platforms": ["bluesky", "mastodon"], "batchId": null }
+  ]
+}
+```
+
+Take the file out of those posts with `PATCH /api/v1/posts/{id}`, or remove the posts with `DELETE /api/v1/posts/{id}`, only if the person asks, then call this again. A cover or thumbnail refusal reads "This file is the cover or thumbnail on 1 upcoming post — remove it there first." A post that has already gone out does not block the delete and is not affected: its network keeps its own copy.
+
+`404` with `{ "error": "not found" }` means no file with that id is in your library. That is also the answer when the file was already deleted, so a repeat call is a `404`: check `GET /api/v1/media` and do not retry. Another account's file answers `404` as well.
 
 ### Upload from a link
 

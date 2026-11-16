@@ -210,22 +210,32 @@ reports, then call `create_post`.
   never call it yourself.
 - The media library has a storage limit per plan. A full library is refused
   with a sentence that names the web address of the person's library screen.
-  Give them that address: nothing here can delete a file for them, because the
-  API has no delete for media at all, so a person opening that screen is the
-  only way space is freed. `open_upload_widget` is the other way — its box
-  lists what is stored, each file with a delete button, so they can clear
-  space without leaving the chat. `list_media` carries each file's
-  `sizeBytes`, so you can say which few would free the most. The same screen
-  has a "Request more storage" button for when deleting is not what they want:
-  they ask for a bigger library (1, 2, 5 or 10 GB), an admin approves it, and
-  they are emailed when it is done. The refusal names it too. Nothing here can
-  send that request, so offer it and leave the pressing to them.
+  To free space, `delete_media` removes one file, but only a file the person
+  has chosen: `list_media` carries each file's `sizeBytes`, so show them the
+  few largest and ask which they want gone, then call it once for each file
+  they name. Never pick files yourself. They can also clear space on the
+  library screen at that address, or through `open_upload_widget`, whose box
+  lists what is stored, each file with a delete button, without leaving the
+  chat. The same screen has a "Request more storage" button for when deleting
+  is not what they want: they ask for a bigger library (1, 2, 5 or 10 GB), an
+  admin approves it, and they are emailed when it is done. The refusal names it
+  too. Nothing here can send that request, so offer it and leave the pressing to
+  them.
 - A single file bigger than the whole library is refused with a sentence of
   its own, which names the file's size and the library's. Deleting cannot make
   room for it, so do not send the person to free space: upload a smaller
   version of the file instead (shorter, lower in resolution, or more
   compressed). If they must have that exact file, a bigger library is the only
   way it fits, and the same "Request more storage" button asks for one.
+- `delete_media` deletes one file for good and cannot be undone, so ask first
+  and name the file (its kind, size and date are in `list_media`). Never delete
+  files to tidy up or because a post is finished, and never more than the
+  person named. A file is refused while a draft, scheduled or publishing post
+  attaches it or uses it as a cover or YouTube thumbnail, and the answer lists
+  those posts. Take the file out of them with `update_post`, or remove them
+  with `delete_post`, only if the person asks, then call it again. A post that
+  already went out is not affected. A file that is not found may already be
+  gone: check `list_media` and do not retry.
 - Alt text is set per file with `upload_media`'s `altText`. Bluesky and
   Mastodon publish it on images and videos; Instagram, Tumblr, Slack and
   Pinterest on images; Threads only on a post with a single image. LinkedIn
@@ -391,6 +401,7 @@ marked as an error (`isError`), with the reason in its text.
 | `reschedule_post` | Moves a scheduled post (not a draft) | Yes |
 | `retry_post` | Resends failed sends | Yes |
 | `delete_post` | Removes the iHatePosting record, never unpublishes | Yes |
+| `delete_media` | Deletes one library file for good; refused while an upcoming post uses it | Yes |
 | `upload_media`, `open_upload_widget` | Adds a file to the library | No |
 
 ## Writing the post

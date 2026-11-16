@@ -7,7 +7,7 @@
 Let Claude, Claude Code, Cursor, Gemini CLI, Grok Build, Kimi Code or Qwen
 Code draft, check, schedule and publish posts on 14 social networks, using the
 accounts you have connected at [ihateposting.com](https://ihateposting.com). This
-package gives each agent the hosted iHatePosting MCP server (16 tools) and a
+package gives each agent the hosted iHatePosting MCP server (17 tools) and a
 skill that teaches it to post safely. Every agent here signs in with your
 iHatePosting account; none of them needs an API key.
 
@@ -96,7 +96,7 @@ use. Webhooks come with every plan too.
 
 ## Tools
 
-The hosted server offers these 16 tools, plus one the upload box uses by
+The hosted server offers these 17 tools, plus one the upload box uses by
 itself. The last column is what a tool does to your posts and accounts.
 
 | Tool | What it does | Effect |
@@ -112,6 +112,7 @@ itself. The last column is what a tool does to your posts and accounts.
 | `reschedule_post` | Moves a scheduled post to a new date and time; refuses a draft | Publishes at the new time |
 | `retry_post` | Sends again only what failed, on one network or all of them | Publishes |
 | `delete_post` | Removes iHatePosting's record of a post; a published post needs `force` | Deletes; never unpublishes |
+| `delete_media` | Permanently deletes one file from your media library, by its `list_media` id; refused while an upcoming post uses the file | Deletes a library file for good |
 | `list_media` | Your media library, newest first, with the ids posts attach | Reads |
 | `upload_media` | Adds an image or video to the library and returns its id — from a `url` (preferred; up to 100 MB, images up to 25 MB) or as `base64` (up to 8 MB) | Creates a library file |
 | `open_upload_widget` | Shows a file picker in the conversation so the person can upload from their own device | Creates a library file |
@@ -536,8 +537,9 @@ measure at all, so a missing number is not mistaken for no reach.
 ## Other ways to connect
 
 **Local MCP server (npm).** For clients that start a local process, the same
-16 tools run from [`ihateposting-mcp`](https://www.npmjs.com/package/ihateposting-mcp),
-which needs Node.js 20 or later (since 0.10.0):
+tools run from [`ihateposting-mcp`](https://www.npmjs.com/package/ihateposting-mcp)
+(`delete_media` is on the hosted server first and reaches the package with its
+next release), which needs Node.js 20 or later (since 0.10.0):
 
 It signs in with an API key that you create yourself under Settings → Developers
 at ihateposting.com. The exact configuration for each client is on the

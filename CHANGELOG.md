@@ -7,6 +7,18 @@ on, each version tag gets a GitHub Release with the notes below.
 
 ## Unreleased
 
+- **A file can be deleted from the library.** The hosted server gains
+  `delete_media`, and the API gains `DELETE /api/v1/media/{id}`, which removes
+  one file for good. It is refused while a draft, scheduled or publishing post
+  attaches the file or uses it as a cover or YouTube thumbnail, and the answer
+  lists those posts. The tool tells an agent to ask the person first, never to
+  choose files itself, and never to delete more than the person named. The
+  full-library advice in both skills and in `docs/api.md` used to say that
+  nothing on the API could delete media; it now offers `delete_media` for files
+  the person chooses, and still names the library screen and the upload box.
+  The README lists the tool (17 tools now). The hosted connector has it as soon
+  as it is deployed; the npm package `ihateposting-mcp` gets it with its next
+  release.
 - **Frontmatter that Claude's plugin directory can read.** The directory began
   refusing a version whose skill frontmatter holds a `{ }` mapping on one
   line, because Claude Code and the directory's check can read such a line
