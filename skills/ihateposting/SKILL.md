@@ -352,7 +352,7 @@ An "iHatePosting API 429" means that limit was reached. Wait a minute before
 calling that tool again; do not retry in a loop. A refused call comes back
 marked as an error (`isError`), with the reason in its text.
 
-- When the 90-day free trial has ended, scheduling, publishing, rescheduling
+- When the 7-day free trial has ended, scheduling, publishing, rescheduling
   and retrying are refused, but drafts still save.
 - X may refuse a post with a link, depending on the user's plan. The error
   says so; an X override without the link goes through.

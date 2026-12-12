@@ -45,7 +45,7 @@ What happens when a check fails:
 ### Media
 
 - The media library takes JPEG, PNG, WebP and GIF images, and MP4, MOV and WebM videos.
-- Library uploads are capped at 25 MB per image and 2,000 MB per video. Every file also counts toward your plan's storage, which is 500 MB on the free plan and during the 90-day free trial.
+- Library uploads are capped at 25 MB per image and 2,000 MB per video. Every file also counts toward your plan's storage, which is 500 MB on the free plan and during the 7-day free trial.
 - A post can attach at most 20 media items, whatever the network allows.
 - Codec and frame-rate rules apply once iHatePosting has measured the file after upload. Until then those checks are skipped.
 - The MCP `upload_media` tool takes files up to 8 MB. Upload larger files in the iHatePosting app, then find them with `list_media`.

@@ -505,7 +505,7 @@ on your behalf, so keep it out of chats, screenshots and shared files.
   `list_media`, or use the REST upload routes, which take images up to 25 MB
   and videos up to 512 MB in one upload, or up to 2,000 MB in parts. See
   [docs/api.md](docs/api.md).
-- Your library has a storage quota: 500 MB on the 90-day free trial. The paid
+- Your library has a storage quota: 500 MB on the 7-day free trial. The paid
   plans, once they go on sale, have 5 GB (Creator), 25 GB (Growth) and 100 GB
   (Pro).
 - Alt text is published on Bluesky, Instagram, Threads, Mastodon, Pinterest,
@@ -649,7 +649,7 @@ The setup for Zapier, Make and n8n is in
   `total` (matching your filter) and `returned` (this page), plus `hasMore`
   and `nextCursor`. Take counts from `total`, never from the page — and
   filter with `status` and `from`/`to` rather than counting rows.
-- **The 90-day free trial.** Paid plans are not on sale yet; plans and what
+- **The 7-day free trial.** Paid plans are not on sale yet; plans and what
   each includes are on the pricing page linked below.
 - **X** is available on every plan within a monthly number of posts that
   depends on the plan, and a daily number. Links in X posts need a paid Pro
