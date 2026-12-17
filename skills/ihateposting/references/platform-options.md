@@ -59,7 +59,6 @@ Alt text is not an option: set it on the media with `upload_media` (`altText`). 
 | `xPostType` | `post`, `article` | `post` | Posts an X Article. The post text becomes the article body, and media is not attached. X accepts Articles only from Premium accounts. |
 | `xArticleTitle` | string | none | Required when `xPostType` is `"article"`. |
 | `xArticleStatus` | `draft`, `publish` | `draft`: saved as an X draft | Without `"publish"`, the article stays in the account's X drafts and the send still shows as published, with no link. |
-| `autoPlug`, `plugText`, `plugThreshold`, `autoRepost` | `true`, string, number, `true` | threshold 50 | Pro plan only; on any other plan these keys are removed without an error. For 24 hours after publishing, once the post reaches `plugThreshold` likes, `autoPlug` replies with `plugText` and `autoRepost` reposts it (at least 6 hours after publishing). |
 
 Traps:
 - Links in X text, thread parts included, are refused unless the user is on a paid Pro plan (the trial does not count). Send an X `overrides` entry without the link.
